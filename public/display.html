@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareQueue · Waiting Room Display</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "@keshavsoft/json-to-tag": "/node_modules/@keshavsoft/json-to-tag/src/index.js",
+        "json-traversal": "/node_modules/json-traversal/src/index.js",
+        "json-to-tag-validate": "/node_modules/json-to-tag-validate/src/index.js",
+        "spec-repo": "/node_modules/spec-repo/src/index.js"
+      }
+    }
+  </script>
+</head>
+<body class="display-body">
+  <header class="display-topbar">
+    <div class="display-brand">
+      <div class="brand-mark">CQ</div>
+      <div>
+        <h1 class="brand-title">CareQueue · Patient Call Display</h1>
+        <p id="screen-label" class="brand-sub">Screen: Main Lobby</p>
+      </div>
+    </div>
+
+    <div class="display-controls">
+      <span id="live-clock" class="clock-pill">--:--:--</span>
+      <span id="ws-status" class="conn-pill">
+        <span class="conn-dot"></span>
+        <span id="ws-status-text">Connecting...</span>
+      </span>
+      <button id="audio-toggle-btn" type="button" class="btn audio-btn btn-sm">
+        Enable Sound Alert
+      </button>
+      <button id="voice-toggle-btn" type="button" class="btn audio-btn btn-sm">
+        Voice: Off
+      </button>
+      <a class="btn btn-outline btn-sm" href="/">Doctor Console</a>
+    </div>
+  </header>
+
+  <main class="display-main">
+    <section id="spotlight-mount"></section>
+
+    <aside class="display-sidebar">
+      <section class="dark-panel">
+        <h2 class="dark-panel-title">Latest Appointment Status</h2>
+        <div id="latest-status-mount"></div>
+      </section>
+
+      <section class="dark-panel">
+        <h2 class="dark-panel-title">Up Next (Waiting Queue)</h2>
+        <div id="waiting-queue-mount" class="queue-list"></div>
+      </section>
+
+      <section class="dark-panel">
+        <h2 class="dark-panel-title">Recent Activity</h2>
+        <div id="recent-history-mount" class="queue-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="/js/display.js"></script>
+</body>
+</html>

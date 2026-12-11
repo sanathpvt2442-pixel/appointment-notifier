@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareQueue · Registration &amp; Doctor Console</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "@keshavsoft/json-to-tag": "/node_modules/@keshavsoft/json-to-tag/src/index.js",
+        "json-traversal": "/node_modules/json-traversal/src/index.js",
+        "json-to-tag-validate": "/node_modules/json-to-tag-validate/src/index.js",
+        "spec-repo": "/node_modules/spec-repo/src/index.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">CQ</div>
+      <div>
+        <h1 class="brand-title">CareQueue · Doctor &amp; Registration Console</h1>
+        <p class="brand-sub">Powered by @keshavsoft/kschema &amp; @keshavsoft/json-to-tag</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span id="ws-status" class="conn-pill">
+        <span class="conn-dot"></span>
+        <span id="ws-status-text">Connecting...</span>
+      </span>
+      <span id="display-count-pill" class="conn-pill">0 Display Screens</span>
+      <a class="btn btn-outline" href="/display" target="_blank" rel="noopener">
+        Open Display Interface
+      </a>
+    </div>
+  </header>
+
+  <main class="doctor-shell">
+    <aside class="stack">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Register Patient</h2>
+            <p class="card-subtitle">Generates an appointment number &amp; saves to JSON</p>
+          </div>
+        </div>
+
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="patient-name">Patient Name</label>
+            <input
+              id="patient-name"
+              name="patientName"
+              class="input"
+              type="text"
+              placeholder="e.g. Aarav Sharma"
+              minlength="2"
+              maxlength="80"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="mobile-number">Mobile Number</label>
+            <input
+              id="mobile-number"
+              name="mobileNumber"
+              class="input"
+              type="tel"
+              placeholder="e.g. 9876543210"
+              required
+            />
+          </div>
+
+          <button id="register-btn" type="submit" class="btn btn-primary" style="width: 100%;">
+            Register &amp; Generate Token
+          </button>
+        </form>
+
+        <div id="register-feedback" class="feedback" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Currently Called</h2>
+            <p class="card-subtitle">Live state synchronized with Display Screens</p>
+          </div>
+          <button id="call-next-btn" type="button" class="btn btn-info btn-sm">
+            Call Next Waiting
+          </button>
+        </div>
+
+        <div id="now-serving-mount"></div>
+      </section>
+    </aside>
+
+    <section class="stack">
+      <div id="kpi-mount" class="kpi-grid"></div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Registered Appointments</h2>
+            <p class="card-subtitle">Call patients or update status (Waiting, Called, Completed)</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group" id="status-filters">
+            <button type="button" class="filter-tab active" data-filter="All">All</button>
+            <button type="button" class="filter-tab" data-filter="Waiting">Waiting</button>
+            <button type="button" class="filter-tab" data-filter="Called">Called</button>
+            <button type="button" class="filter-tab" data-filter="Completed">Completed</button>
+          </div>
+
+          <input
+            id="search-input"
+            class="input search-input"
+            type="search"
+            placeholder="Search token, name, mobile..."
+          />
+        </div>
+
+        <div id="queue-table-mount" class="table-wrap"></div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="/js/doctor.js"></script>
+</body>
+</html>
